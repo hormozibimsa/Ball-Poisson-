@@ -1,0 +1,447 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A logarithmic bound for the centered ball maximal operator},pdfauthor={M\"{a}hdi Hormozi}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[1]
+\title[Centered ball averages]{A logarithmic bound for the centered ball maximal operator}
+\author{M\"{a}hdi Hormozi}
+\date{}
+\subjclass[2020]{Primary 42B25}
+\keywords{Hardy--Littlewood maximal operator, partial balayage, heat kernel, cube sections}
+\begin{document}
+\begin{abstract}
+The centered Hardy--Littlewood maximal operator over Euclidean balls in
+$\mathbb R^d$ has weak-type $(1,1)$ constant at most $C\log(ed)$.
+Partial balayage and the Poisson kernel of a ball give an estimate for the
+directions of mass in a spherical shell. Vaaler's cube-section inequality
+then controls a common translation in a product of heat kernels.
+\end{abstract}
+\maketitle
+
+\section{The estimate and the balayage measure}
+Write $v_d=|B(0,1)|$ and $M_d\mu(x)=\sup_{r>0}\mu(B(x,r))/(v_dr^d)$
+for open Euclidean balls. Stein and Str\"omberg \cite[Theorem~3]{Stein}
+proved a bound of order $d$ and asked whether it can be made independent
+of $d$. Spector and Stockdale \cite[Theorems~1.1--1.2]{SS} obtained
+$O(\sqrt d\log(ed))$ for balls and $O(\log(ed))$ for the heat maximal
+operator. Pointwise comparison with the heat maximal operator already loses
+a factor of order $\sqrt d$ on a point mass \cite[footnote~1]{SS}.
+We retain the shell of a witnessing ball and integrate a product of
+heat kernels over its common center.
+
+\begin{theorem}\label{thm}
+For every finite positive Borel measure $\mu$ on $\mathbb R^d$, $d\ge1$,
+and every $\lambda>0$,
+\[
+ \lambda|\{M_d\mu>\lambda\}|\le C\log(ed)\,\mu(\mathbb R^d)
+\]
+with an absolute constant $C$.
+\end{theorem}
+
+Let $h_t(v)=(4\pi t)^{-d/2}e^{-|v|^2/(4t)}$, $H_t f=h_t*f$ and
+$J=\log(ed)$. All implicit constants are absolute. Start with
+$d\mu=f\,dx$, $0\le f\in C_c^\infty$, $m=\int f>0$. We may assume $d$
+sufficiently large by the usual $3^d$ covering bound.
+
+Fix $\kappa>0$. Partial balayage at density $\kappa$
+\cite{GS}, \cite[\S2.1, (5)--(6)]{Gardiner} gives a
+bounded open set $\Omega=\{U>0\}$ and a compactly supported $U\ge0$ with
+\begin{equation}\label{bal}
+ -\Delta U=f-\omega,\qquad
+ \omega=\kappa\mathbf1_\Omega+f\mathbf1_{\Omega^c}\le\kappa,\qquad
+ \int\omega=m,\quad |\Omega|\le m/\kappa .
+\end{equation}
+Boundedness of $\Delta U$ gives $U\in C^{1,\alpha}_{\rm loc}$ for
+$0<\alpha<1$ and $\nabla U=0$ on $\Omega^c$.
+Following the potential construction of \cite[\S3.2]{SS}, for $\tau>0$ put
+$W=U+\tau$, $V=\omega/W$, and let $k_a$ be the kernel of
+$S_a=e^{a(\Delta-V)}$ on $\mathbb R^d$. Write
+$d\rho_y=V(z)k_a(z,y)\,dz\,da$ and $d\Pi=f(y)\,dy\,d\rho_y$.
+For the bounded nonnegative potential $V$, Duhamel's formula
+\cite[Theorem~2 and (8)]{BHJ} gives
+\begin{equation}\label{duhamel}
+ h_u(x-y)=k_u(x,y)+\int_{a<u}h_{u-a}(x-z)\,d\rho_y,\qquad 0\le k_u\le h_u .
+\end{equation}
+Since $(-\Delta+V)W=f$, the variation-of-constants formula for bounded
+solutions gives $\int_0^T S_a f\,da=W-S_T W\le W$. Consequently
+\begin{equation}\label{bounds}
+ \Pi_z(dz)\le\omega(z)\,dz,\qquad \int d\Pi\le m,\qquad
+ \int_0^\infty S_a f(x)\,da\le\tau\quad\text{a.e. on }\Omega^c ,
+\end{equation}
+since $d\Pi_z/dz=V\int_0^\infty S_a f\,da\le VW=\omega$.
+
+Fix $x\in\Omega^c$, $\xi\ne0$, $R=|\xi|$ and $D=B(x+\xi,R)$.
+Let $F$ solve $-\Delta F=f$ in $D$, $F=0$ on $\partial D$, and put
+$T(y)=(R^2-|y-x-\xi|^2)/(2d)$. Since
+$-\Delta(U+\kappa T-F)=\kappa-\omega\ge0$ and $U\ge0$ on $\partial D$,
+the minimum principle gives $F\le U+\kappa T$. Equality holds at $x$.
+Writing $n=\xi/R$ for the inward unit normal, the Poisson kernel of the
+ball \cite[\S2.2.4, Theorems~12 and~15]{Evans} gives
+\begin{align*}
+ \int \frac{(2\xi\cdot v-|v|^2)_+}{|v|^d} f(x+v)\,dv
+ &=d v_d R\,\partial_n F(x)
+ \le d v_d R\,\partial_n(U+\kappa T)(x)=\kappa v_d R^2 .
+\end{align*}
+Write $\pi_P$ for the orthogonal projection onto a $k$-dimensional
+subspace $P$ and $g_r$ for the heat kernel on $P$ at time $r^2/2$.
+If $|v|\le r$ and $2|\pi_P v|>|v|$, rotation in $P$ gives
+\begin{align*}
+ \int_P (2\xi\cdot v-|v|^2)_+g_r(\xi)\,d\xi
+ &\ge |v|^2\int_1^\infty (s-1)e^{-s^2/2}\,\frac{ds}{\sqrt{2\pi}},
+ &\int_P |\xi|^2g_r(\xi)\,d\xi&=kr^2 .
+\end{align*}
+Thus, for $S(x,r)=\{y:e^{-1/d}r\le|y-x|<r\}$, integration in $\xi$ yields
+\begin{equation}\label{projection}
+ \mu\{y\in S(x,r):2|\pi_P(y-x)|>|y-x|\}\lesssim k\kappa v_d r^d .
+\end{equation}
+
+\section{Localization in space and time}
+For $M_d\mu(x)>\lambda$, choose the first witnessing radius $R$ in a
+fixed enumeration of $\mathbb Q_{>0}$. Since $\sum_{i\ge0}e^{-i}=(1-e^{-1})^{-1}$,
+there is a least $i\ge0$ such that $r=r_x=Re^{-i/d}$ satisfies
+$\mu(S_x)>(1-e^{-1})\lambda V_x$, where $S_x=S(x,r)$ and $V_x=v_dr^d$.
+These choices are measurable. Set
+$I_x=\frac{r^2}{2d}[1-d^{-1/2},1+d^{-1/2}]$. On $I_x\times S_x$,
+writing $s=2du/r^2-1$ and $R_y=|x-y|/r$, we have
+\begin{align*}
+ \log(1+s)+R_y^2/(1+s)-1&=O(s^2+|R_y^2-1|)=O(d^{-1}),\\
+ V_x h_u(x-y)&=\frac{(d/(2e))^{d/2}}{\Gamma(1+d/2)}
+ \exp\!\left[-\tfrac d2\bigl(\log(1+s)+R_y^2/(1+s)-1\bigr)\right]
+ \asymp d^{-1/2}.
+\end{align*}
+The last estimate follows from Stirling's formula. Since
+$\int_{I_x}du/u\asymp d^{-1/2}$,
+\begin{equation}\label{shell}
+ A(x)=\int_{I_x}\int_{S_x}h_u(x-y)\,d\mu(y)\,\frac{du}{u}
+ \asymp\frac{\mu(S_x)}{dV_x}\gtrsim\frac\lambda d .
+\end{equation}
+
+Fix $y\in S_x$, $u\in I_x$. Write $v=x-y$, $b=1-a/u$, $m_b=x-bv$,
+\[
+ P_1(b,z)=v\cdot(z-m_b),\qquad
+ P_2(b,z)=|z-m_b|^2-2du b(1-b).
+\]
+For $0<e<b$, set $t=(1-e)u$ and
+$G(z')=h_{t-a}(z'-z)h_{u-t}(x-z')/h_{u-a}(x-z)$.
+The degree-one and degree-two Mehler identities
+\cite[\S1, pp.~201--202]{Bogachev}, in these variables, read
+\begin{equation}\label{mehler}
+ \int P_j(e,z')G(z')\,dz'=(e/b)^jP_j(b,z),\qquad j=1,2 .
+\end{equation}
+Indeed $G$ is the heat kernel at time $ue(1-e/b)$ centered at
+$x+(e/b)(z-x)$. By Cauchy--Schwarz and \eqref{duhamel} at time $t$,
+\begin{align}
+ \int_{b>e}(e/b)^{2j}|P_j(b,z)|^2h_{u-a}(x-z)\,d\rho_y
+ &\le h_u(x-y)\int |P_j(e,z')|^2 h_{te}(z'-m_e)\,dz'.\label{transport}
+\end{align}
+The last integral equals $2te|v|^2$ for $j=1$ and $8d(te)^2$ for
+$j=2$. Since $\int_0^{\min(b,h)}2j(e/b)^{2j}\,de/e=\min\{1,(h/b)^{2j}\}$,
+integration of \eqref{transport} gives, for $0<h\le1$,
+\begin{equation}\label{weighted}
+ \int_{b<h}(P_1^2+P_2^2)h_{u-a}(x-z)\,d\rho_y
+ \lesssim h_u(x-y)(hu|v|^2+dh^2u^2)
+ \lesssim h_u(x-y)r^4h/d .
+\end{equation}
+Here and below integrals in $b$ against $\rho_y$ are restricted to $0<a<u$.
+
+Put $\epsilon=d^{-4}$, $\eta=J/d$. For $a\le\epsilon u$, apply
+\eqref{transport} componentwise to $z-m_b$ with $e=1-2\epsilon$.
+It gives $\int_{a\le\epsilon u}|z-m_b|^2h_{u-a}\,d\rho_y
+\lesssim d\epsilon u\,h_u(x-y)$. Since $|m_b-y|\le\epsilon r$,
+the part with $|z-y|>r/d$ costs $O(d^{-2})A(x)$ in \eqref{shell}.
+On $|z-y|\le r/d$, one has $(e^{-1/d}-d^{-1})r\le|x-z|<(1+d^{-1})r$ and
+\[
+ h_{u-a}(x-z)\le\sup_{t>0} h_t(x-z)
+ =\left(\frac{d}{2\pi e|x-z|^2}\right)^{d/2}\lesssim(\sqrt d V_x)^{-1}.
+\]
+By \eqref{bounds}, the contribution is at most
+$C\kappa |B(x,(1+1/d)r)|/(dV_x)\lesssim\kappa/d$.
+For $b<\eta$ use
+\[
+ Z(x)=\int_0^\infty\int_{0<b<\eta}h_{u-a}(x-z)\,d\Pi\,\frac{du}{u},
+ \qquad \|Z\|_1\le m\log(1/(1-\eta))\le2\eta m .
+\]
+
+Partition $\eta\le b<1$ into intervals $[\ell,h)$, starting at $h=1$
+and replacing $h$ by $\ell$ until $\ell=\eta$. Only $a>\epsilon u$ is used.
+On each interval put
+\begin{equation}\label{scales}
+ M=dh,\quad p=\lceil\log M\rceil,\quad
+ \ell=\max(J,M^{7/8})/d,\quad \delta=M^{5/8}/d,\quad
+ \gamma=\delta/(100p).
+\end{equation}
+The successive $\log M$ decrease by the factor $7/8$ before the last
+step, so $N\lesssim\log(e+J)$ and $\sum_{j=1}^N p_j\lesssim J$.
+On each interval retain $|P_1|+|P_2|\le r^2 M^{9/16}/d$.
+By \eqref{weighted}, the omitted integral in a single interval is
+$\lesssim M^{-1/8}h_u(x-y)$. Since $M_{N-i}=M_N^{(8/7)^i}\ge J^{1+i/7}$,
+\[
+ \sum_{j=1}^N M_j^{-1/8}\le J^{-1/8}(1-J^{-1/56})^{-1}\lesssim J^{-1/8}.
+\]
+
+Average in $dc/(\gamma c)$ over
+$|\log(c(1-b)/(1-\delta))|\le\gamma/2$. Set
+$b'=1-ca/u$, $s=(c-1)a$, $w=u-ca$. Then
+$|b'-\delta|\lesssim\gamma$, $s=(b-b')u\gtrsim p\delta u$ and
+$\beta=b'/b\lesssim M^{-1/4}$. For the kernel $G$ in \eqref{mehler}
+with $e=b'$, let $B=\int |z'-y|^2G(z')\,dz'$. Formula \eqref{mehler} gives
+\begin{align*}
+ B&=(1-b')^2|v|^2+2dub'(1-b')+2(1-b')\beta P_1+\beta^2P_2,\\
+ |B-(1-b')r^2|&\lesssim r^2(d^{-1}+b'/\sqrt d+\beta M^{9/16}/d)
+ \lesssim r^2\sqrt{\delta/d}.
+\end{align*}
+Writing $\zeta=x+\beta(z-x)$ and $\theta=ub'(1-\beta)$, one has
+$G=h_\theta(\cdot-\zeta)$ and
+$\int(|z'-y|^2-B)^2G\,dz'=8\theta|\zeta-y|^2+8d\theta^2
+\lesssim r^4\delta/d$. Hence the restriction
+\begin{equation}\label{new}
+ \bigl||z'-y|^2-(1-b')r^2\bigr|\le C r^2\sqrt{\delta/d}
+\end{equation}
+retains at least $99/100$ of this kernel for a fixed absolute $C$.
+
+Let $Q_{j,x}$ be the projection onto $y$ of
+\[
+ \mathbf1_{S_x}(y)\mathbf1_{I_x}(u)\,
+ h_s(z'-z)h_w(x-z')\,dz'\,\frac{dc}{\gamma c}\,d\Pi\,\frac{du}{u}
+\]
+with the interval and all restrictions just imposed. Write $q_j(x)=\int dQ_{j,x}$.
+For fixed $r_0>0$ let
+$E=\{M_d\mu>\lambda,\ r_x\ge r_0\}\setminus
+(\Omega\cup\{Z>\alpha\lambda/d\})$. Then
+\begin{equation}\label{Q}
+ Q_{j,x}(dy)\lesssim\mathbf1_{S_x}(y)\,d\mu(y)/(dV_x),
+ \qquad d\sum_j q_j(x)\gtrsim\lambda\quad\text{a.e. on }E .
+\end{equation}
+The first bound follows from \eqref{duhamel} and \eqref{shell}. For the
+second, the $k_u$ term in \eqref{duhamel} contributes at most
+$\tau/\inf I_x\lesssim d\tau/r_0^2$ by \eqref{bounds}. Take
+$\tau\le c\lambda r_0^2/d^2$, $\alpha$ small and $\lambda\ge C\kappa$.
+The other losses are bounded by $C\kappa/d+\alpha\lambda/d+
+(o(1)+1/100)A(x)$.
+
+\section{The time integral}
+Fix one interval in \eqref{scales}. Set $D=|z-y|$, $D'=|z'-y|$.
+At fixed $y,z,a,c,z'$ use
+\[
+ t=\frac{uD'^2}{ca},\qquad w=ca(t/D'^2-1),\qquad \frac{du}{u}=\frac{dt}{t}.
+\]
+Set $\sigma=\sqrt{\delta/d}=M^{5/16}/d$. On the domain of $Q_{j,x}$,
+$t=D'^2/(1-b')$, so \eqref{new} gives $|\log(t/r^2)|\lesssim\sigma$.
+Expansion at $m_b$ yields
+\begin{align*}
+ D^2&=(1-b)^2|v|^2+2dub(1-b)+2(1-b)P_1+P_2,\\
+ D^2+2ds &=(1-b')r^2+O\!\left(r^2(d^{-1}+h/\sqrt d+M^{9/16}/d)\right),\\
+ \frac{dca}{t}&=\frac{du}{r^2}(1-b')\frac{r^2}{t},
+ &\frac{2dw}{\delta t}&=\frac{b'}{\delta}\frac{2du}{r^2}\frac{r^2}{t}.
+\end{align*}
+Here $h/\sqrt d\le M^{1/2}/d$, $M^{9/16}/(d\gamma)=100pM^{-1/16}\lesssim1$,
+and $\sigma\lesssim\gamma$. Hence the following bounds hold with a fixed
+absolute $C_*$.
+\begin{align}
+ t/(4d)\le ca&\le t/d, & |(1-\delta)t-D^2-2ds|&\le C_*\gamma t,\label{old}\\
+ w&\in W_t, & W_t&=\frac{\delta t}{2d}[e^{-C_*/p},e^{C_*/p}].\label{window}
+\end{align}
+Indeed $dca/t=1/2+o(1)$ and
+$|\log(2dw/(\delta t))|\lesssim \gamma/\delta+d^{-1/2}+\sigma\lesssim1/p$.
+If $a,c,s,D,w$ stay fixed and $\log t$ changes by at most $C_1\sigma$,
+the residual in \eqref{old} changes by $O(C_1\sigma t)$ and the logarithm
+in \eqref{window} by at most $C_1\sigma$. Choose $C_*$ to include the
+absolute $C_1$ from the translation in Section~\ref{center}.
+
+Write $L_h=J$ for $h=1$ and $L_h=h$ otherwise. We have
+$0<\log c\le-\log(1-b)\le4L_h$, since $1-b>\epsilon$ and every $h<1$ is at most
+$d^{-1/8}$. Let $\Pi_t$ be $d\Pi\,dc/(\gamma c)$ restricted by
+\eqref{old} and $0<\log c\le4L_h$. Its $z$-projection has a density
+$f_t$ with
+\begin{equation}\label{budget}
+ \|f_t\|_\infty\lesssim\kappa,\qquad
+ \int_0^\infty\|f_t\|_1\,\frac{dt}{t}\lesssim L_hm .
+\end{equation}
+In fact $\partial_{\log c}(2ds)=2dca\asymp t$ in \eqref{old}, so the
+allowed $\log c$ have length $O(\gamma)$ at fixed $y,z,a,t$.
+This gives the first bound by \eqref{bounds}. At fixed $y,z,a,c$,
+\eqref{old} restricts $\log t$ to length $O(\gamma)$, which gives the second.
+
+Let $q=p/(p-1)$. The heat maximal inequality
+\cite[p.~266]{Stein} gives $\|\sup_{v>0}|H_v\phi|\|_q\le Cp\|\phi\|_q$.
+By Stein's analytic contraction theorem \cite[Ch.~III, Theorem~1, p.~67]{Topics},
+$\|H_z\|_{q\to q}\le1$ for $|\arg z|<\pi/p$. Cauchy's formula on
+$|z-v|=v/(2p)$ and integration on $W_t=[v_-,v_+]$ give
+\begin{align*}
+ \|\partial_v H_v\|_{q\to q}&\le 2p/v,\\
+ \bigl\|\sup_{v\in W_t}|H_v\phi|\bigr\|_q
+ &\le\|H_{v_-}\phi\|_q+\int_{v_-}^{v_+}\|\partial_v H_v\phi\|_q\,dv
+ \le (1+4C_*)\|\phi\|_q .
+\end{align*}
+Put
+\[
+ Y(t,x)=\int h_s(z'-z)\mathbf1_{W_t}(w)h_w(x-z')\,dz'\,d\Pi_t
+\]
+with integrand zero unless $D'>0$ and $w>0$. For $\phi\ge0$, put
+$\Phi_t=\sup_{v\in W_t}H_v\phi$. Integrating first in $x$ gives
+\begin{align*}
+ \int\phi Y(t,\cdot)
+ &\le\int H_s\Phi_t(z)\,d\Pi_t
+ \le\int f_t\sup_{v>0}H_v\Phi_t\lesssim p\|f_t\|_p\|\phi\|_q.
+\end{align*}
+Duality and \eqref{budget} yield
+\begin{equation}\label{field}
+ \int_0^\infty\|Y(t,\cdot)\|_p^p\,\frac{dt}{t}
+       \le(Cp)^p\kappa^{p-1}L_hm .
+\end{equation}
+
+\section{Cube sections and the common center}\label{center}
+Set $E_j=\{x\in E:dq_j(x)>Kp\kappa\}$, with $K$ a sufficiently large
+absolute constant. At $x\in E_j$ let $F_{i-1}=\operatorname{span}
+\{y_k-x:k<i\}$. By \eqref{projection} and \eqref{Q}, the
+$Q_{j,x}$-measure of $\{|\pi_{F_{i-1}}(y-x)|>|y-x|/2\}$ is at most
+$C(i-1)\kappa/d\le q_j(x)/2$ for $i\le p$. Successive integration
+therefore restricts $\int_{E_j}q_j^p$ at cost $2^p$ to tuples with
+$\operatorname{dist}(y_i-x,F_{i-1})\gtrsim r$ for $2\le i\le p$.
+Put $n_i=(y_i-y_1)/|y_i-y_1|$, $m_i=(y_i+y_1)/2$, $k=p-1$.
+Gram--Schmidt and the shell thickness give
+\begin{equation}\label{slabs}
+ \det(n_i\cdot n_j)_{i,j=2}^p\ge c^{2k},\qquad
+ |(x-m_i)\cdot n_i|
+ =\frac{\bigl||x-y_i|^2-|x-y_1|^2\bigr|}{2|y_i-y_1|}
+ \lesssim r/d .
+\end{equation}
+Indeed $|y_i-y_1|\le2r$, whereas
+$\operatorname{dist}(y_i-y_1,\operatorname{span}\{y_j-y_1:2\le j<i\})
+\gtrsim r$ since $y_1-x\in F_{i-1}$.
+
+Fix $y_i,z_i,a_i,c_i,u_i$ in the product integral before changing the
+times $u_i$. Put $T=u_1$, $\tau_1=\delta T$, $s_i=(c_i-1)a_i$,
+$w_i=u_i-c_i a_i$. On the restricted domain,
+$r^2\asymp dT$, $w_i\asymp\tau_1$, $s_i\gtrsim p\tau_1$.
+Choose orthonormal coordinates in $P=\operatorname{span}\{n_2,\ldots,n_p\}$
+by Gram--Schmidt and let $Q=[-\sqrt{\tau_1},\sqrt{\tau_1}]^k$ in $P$.
+For $e_i=(z'_i-y_i)/|z'_i-y_i|$ define
+\[
+ B=\{H\in Q:|H\cdot e_i|\le\sqrt{\tau_1}\quad(1\le i\le p)\}.
+\]
+Let $A$ be the matrix obtained by adjoining the rows $\pi_P e_i$
+to $I_k$ in these coordinates. Vaaler's inequality
+\cite[Theorem~1, (1.1)]{Vaaler} gives directly
+\[
+ \frac{|B|}{|Q|}\ge\det(A^{\mathsf T}A)^{-1/2}
+ \ge\left(\frac{\operatorname{tr}(A^{\mathsf T}A)}k\right)^{-k/2}
+ \ge (1+p/k)^{-k/2}\ge3^{-k/2}.
+\]
+
+Translate $x$ and every $z'_i$ by the same $H$. Write
+$F(H)=\prod_i h_{s_i}(z'_i+H-z_i)h_{w_i}(x-z'_i)$. The Gaussian identity
+and symmetry of $B$ give
+\begin{align*}
+ \sqrt{F(H)F(-H)}&=F(0)\exp\!\left(-\frac{|H|^2}{4}\sum_i s_i^{-1}\right)
+                 \ge e^{-Cp}F(0) \quad(H\in B),\\
+ F(0)&\le \frac{C^p}{|Q|}\int_B F(H)\,dH .
+\end{align*}
+For $H\in B$, the change in $(D'_i)^2=|z'_i-y_i|^2$ is at most
+$2D'_i\sqrt{\tau_1}+k\tau_1$. Since $D'_i\asymp r$ and
+$p\sqrt{\delta/d}\lesssim1$, the change in $\log t_i$, where
+$t_i=u_i(D'_i)^2/(c_i a_i)$, is $O(\sqrt{\delta/d})$.
+Thus the translated variables satisfy \eqref{old}--\eqref{window} and
+$\max_{i,j}|\log(t_i/t_j)|\lesssim\sqrt{\delta/d}$, using the original
+common radius to compare the times.
+
+At fixed $y_i,z_i,a_i,c_i,u_i$ the cube $Q$ is independent of $x,z'_i$.
+Integrate the bound for $F(0)$, use Tonelli, and at fixed $H$ put
+$X=x+H$, $Z'_i=z'_i+H$. This translation has Jacobian one. In the new variables
+\[
+ t_i=\frac{u_i|Z'_i-y_i|^2}{c_i a_i},\qquad
+ c_i a_i\left(\frac{t_i}{|Z'_i-y_i|^2}-1\right)=u_i-c_i a_i=w_i .
+\]
+The old center $X-H$ satisfies \eqref{slabs}. The map
+$H\mapsto(H\cdot n_i)_{i=2}^p$ has Jacobian at least $c^k$ on $P$, so
+\[
+ \frac1{|Q|}\int_Q\prod_{i=2}^p
+ \mathbf1_{\{|(X-H-m_i)\cdot n_i|\le C\sqrt{T/d}\}}\,dH
+ \le \frac{c^{-k}(2C\sqrt{T/d})^k}{(2\sqrt{\delta T})^k}
+ \le (C/\sqrt{d\delta})^k .
+\]
+Keep \eqref{old}--\eqref{window}, $0<\log c_i\le4L_h$, and
+$\max_{i,j}|\log(t_i/t_j)|\le C\sigma$. These conditions depend only on
+the translated variables. Changing each $u_i$ to $t_i$ and integrating
+at fixed $X,t_1,\ldots,t_p$ yields
+\begin{align*}
+ \int_{E_j} q_j^p
+ &\le C^p(d\delta)^{-k/2}
+ \int_{\max|\log(t_i/t_j)|\le C\sqrt{\delta/d}}\!
+   \int_{\mathbb R^d}\prod_iY(t_i,x)\,dx\prod_i\frac{dt_i}{t_i}\\
+ &\le C^p d^{-k}\int_0^\infty\|Y(t,\cdot)\|_p^p\,\frac{dt}{t}.
+\end{align*}
+In the second line use $\prod_iY_i\le p^{-1}\sum_iY_i^p$. Fixing any
+one $t_i$ leaves intervals of length $O(\sqrt{\delta/d})$ for the other
+$k$ logarithms. Since $(dL_h)^{1/p}\lesssim1$ also when $h=1$,
+\eqref{field} gives $d\|\mathbf1_{E_j}q_j\|_p\lesssim
+p\kappa(m/\kappa)^{1/p}$.
+
+If $A\subset E$ and $m/\kappa\le |A|<\infty$, H\"older's inequality gives
+\[
+ d\int_A q_j\lesssim p_j\kappa
+ \bigl(|A|+(m/\kappa)^{1/p_j}|A|^{1-1/p_j}\bigr)
+ \lesssim p_j\kappa|A|.
+\]
+By \eqref{Q}, $\lambda|A|\lesssim\kappa|A|\sum_j p_j\lesssim J\kappa|A|$.
+Take $\kappa=\lambda/(C_0J)$ with $C_0$ large. Then $|E|\le m/\kappa$.
+Adding $|\Omega|$ and $|\{Z>\alpha\lambda/d\}|$ gives the desired
+bound on $\{M_d\mu>\lambda,\ r_x\ge r_0\}$, uniformly in $r_0>0$.
+Let $r_0\downarrow0$. For a finite positive Borel measure $\mu$, take a nonnegative smooth
+mollifier $\varphi$ of integral one supported in $B(0,1)$ and put
+$f_n=\varphi_{1/n}*(\mathbf1_{B(0,n)}\mu)$. For every $r>0$,
+\begin{align*}
+ \int f_n&\le\mu(\mathbb R^d),&
+ \liminf_{n\to\infty}\int_{B(x,r)}f_n
+ &\ge\lim_{n\to\infty}\mu(B(0,n)\cap B(x,r-1/n))=\mu(B(x,r)).
+\end{align*}
+Each strict witnessing ball therefore gives $M_d(f_n\,dx)(x)>\lambda$
+eventually. Fatou's lemma finishes the proof.\qed
+
+\subsection*{Acknowledgment}
+OpenAI Codex assisted with the investigation and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Bogachev}
+V. I. Bogachev, \href{https://doi.org/10.1070/RM9812}{Ornstein--Uhlenbeck
+operators and semigroups}, \emph{Russian Math. Surveys} \textbf{73} (2018),
+no.~2, 191--260.
+\bibitem{BHJ}
+K. Bogdan, W. Hansen, and T. Jakubowski,
+\href{https://doi.org/10.4064/sm189-3-3}{Time-dependent Schr\"odinger
+perturbations of transition densities}, \emph{Studia Math.}
+\textbf{189} (2008), no.~3, 235--254.
+\bibitem{Evans}
+L. C. Evans, \href{https://doi.org/10.1090/gsm/019}{\emph{Partial
+Differential Equations}}, 2nd ed., Graduate Studies in Mathematics,
+vol.~19, American Mathematical Society, Providence, RI, 2010.
+\bibitem{Gardiner}
+S. J. Gardiner and T. Sj\"odin,
+\href{https://doi.org/10.1007/s11854-012-0009-3}{Two-phase quadrature domains},
+\emph{J. Anal. Math.} \textbf{116} (2012), 335--354.
+\bibitem{GS}
+B. Gustafsson and M. Sakai,
+\href{https://doi.org/10.1016/0362-546X(94)90107-4}{Properties of some
+balayage operators, with applications to quadrature domains and moving
+boundary problems}, \emph{Nonlinear Anal.} \textbf{22} (1994), no.~10, 1221--1245.
+\bibitem{SS}
+D. Spector and C. B. Stockdale, \emph{The weak-type $(1,1)$ bound for
+the Hardy--Littlewood maximal function is $O(\sqrt n\log n)$},
+preprint, 2026. \href{https://arxiv.org/abs/2609.05377v2}{arXiv:2609.05377v2}.
+\bibitem{Topics}
+E. M. Stein, \href{https://doi.org/10.1515/9781400881871}{\emph{Topics in
+Harmonic Analysis Related to the Littlewood-Paley Theory}}, Annals of
+Mathematics Studies, no.~63, Princeton University Press, Princeton, NJ, 1970.
+\bibitem{Stein}
+E. M. Stein and J.-O. Str\"omberg,
+\href{https://doi.org/10.1007/BF02384314}{Behavior of maximal functions
+in $\mathbb R^n$ for large $n$}, \emph{Ark. Mat.} \textbf{21} (1983), 259--269.
+\bibitem{Vaaler}
+J. D. Vaaler, \href{https://doi.org/10.2140/pjm.1979.83.543}{A geometric
+inequality with applications to linear forms}, \emph{Pacific J. Math.}
+\textbf{83} (1979), no.~2, 543--553.
+\end{thebibliography}
+\end{document}
